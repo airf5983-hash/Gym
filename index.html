@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness Gym</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0B1D3A;color:#fff}
+nav{padding:18px 6%;font-size:26px;font-weight:bold;color:#FFC400}
+.hero{padding:70px 6%;text-align:center}
+.hero h1{font-size:38px;margin-bottom:12px}
+.hero p{opacity:.85;margin-bottom:24px}
+.btn{background:#FFC400;color:#0B1D3A;border:none;padding:13px 28px;border-radius:30px;font-size:16px;font-weight:bold;cursor:pointer}
+.photo{margin:30px auto 0;max-width:600px;height:200px;border:2px dashed #FFC400;border-radius:16px;display:flex;align-items:center;justify-content:center;opacity:.6}
+h2{text-align:center;margin:50px 0 24px;font-size:28px}
+.plans{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:0 6%}
+.card{background:#13294d;border-radius:18px;padding:28px;width:220px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.card.best{border:2px solid #FFC400}
+.card h3{margin-bottom:10px}
+.price{font-size:30px;color:#FFC400;margin-bottom:16px;font-weight:bold}
+.tag{background:#FFC400;color:#0B1D3A;font-size:12px;padding:3px 10px;border-radius:10px;display:inline-block;margin-bottom:8px}
+#form{max-width:420px;margin:40px auto;background:#13294d;padding:26px;border-radius:18px;display:none}
+#form input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;font-size:15px}
+#form .btn{width:100%;margin-top:10px}
+footer{text-align:center;padding:40px 6%;opacity:.7}
+</style>
+</head>
+<body>
+<nav>Fitness</nav>
+<section class="hero">
+<h1>Apni Fitness, Apna Time</h1>
+<p>Apna plan chuno aur aaj hi join karo.</p>
+<button class="btn" onclick="document.getElementById('plans').scrollIntoView()">Join Now</button>
+<div class="photo">Gym ki photo yaha aayegi</div>
+</section>
+<h2 id="plans">Membership Plans</h2>
+<div class="plans">
+<div class="card"><h3>Monthly</h3><div class="price">₹1,000</div><button class="btn" onclick="pick('Monthly',1000)">Buy Now</button></div>
+<div class="card"><h3>3 Months</h3><div class="price">₹2,500</div><button class="btn" onclick="pick('3 Months',2500)">Buy Now</button></div>
+<div class="card"><h3>6 Months</h3><div class="price">₹5,000</div><button class="btn" onclick="pick('6 Months',5000)">Buy Now</button></div>
+<div class="card best"><span class="tag">Best Value</span><h3>12 Months</h3><div class="price">₹10,000</div><button class="btn" onclick="pick('12 Months',10000)">Buy Now</button></div>
+</div>
+<div id="form">
+<h3 id="planName" style="text-align:center;color:#FFC400"></h3>
+<input id="name" placeholder="Aapka naam">
+<input id="phone" placeholder="Phone number" type="tel">
+<input id="email" placeholder="Email" type="email">
+<button class="btn" onclick="pay()">Pay Now</button>
+</div>
+<footer>Fitness Gym | Address yaha aayega | Phone yaha aayega</footer>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+let plan='',amount=0;
+function pick(p,a){plan=p;amount=a;document.getElementById('planName').innerText=p+' Plan - ₹'+a;document.getElementById('form').style.display='block';document.getElementById('form').scrollIntoView({behavior:'smooth'})}
+function pay(){
+const n=document.getElementById('name').value,ph=document.getElementById('phone').value,em=document.getElementById('email').value;
+if(!n||!ph){alert('Naam aur phone number daalo');return}
+const options={
+key:'YAHA_APNI_RAZORPAY_KEY_DAALO',
+amount:amount*100,
+currency:'INR',
+name:'Fitness Gym',
+description:plan+' Membership',
+prefill:{name:n,contact:ph,email:em},
+theme:{color:'#FFC400'},
+handler:function(r){alert('Payment ho gaya! Payment ID: '+r.razorpay_payment_id)}
+};
+new Razorpay(options).open();
+}
+</script>
+</body>
+</html>
